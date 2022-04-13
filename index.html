@@ -1,0 +1,48 @@
+<html>
+  <head>
+    <meta charset='utf-8'>
+    <title>CSE 494 - Spring 2021 - Video Game Genres</title>
+    <script src='https://d3js.org/d3.v5.min.js'></script>
+    <script src='scripts/slope.js'></script>
+    <style>
+      svg {
+            height: 75%;
+            display: block;
+            margin: auto;
+            border:1px solid gray;
+            }
+        .column {
+          float: left;
+          width: 33.33%;
+        }
+        .row:after {
+          content: "";
+          display: table;
+          clear: both;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main">
+      <svg class="bubble" width="75%"></svg> 
+    </div>
+    <div class="row">
+      <div class="column">
+        <svg class="bar" width="100%"></svg>
+      </div>
+
+      <div class="column">
+        <svg class="line" width="100%"></svg>
+      </div>
+      <div class="column">
+        <svg class="slope" width="100%"></svg>
+      </div>
+</div>
+<script type="text/javascript">
+  document.addEventListener('DOMContentLoaded', function() {
+    //Add your script functions here, they'll be called when the page is initially loaded for now
+    CreateSlope();
+}, false);
+</script>
+  </body>
