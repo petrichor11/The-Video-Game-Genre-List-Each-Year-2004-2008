@@ -8,7 +8,7 @@ function CreateSlope()
 	d3.csv('/data/video_games.csv',d3.autoType).then(data => {
 		console.log(data);
 
-		var game = data.filter(d=>d.Title == "Shrek SuperSlam")[0]
+		var game = data.filter(d=>d.Title == "Super Mario 64 DS")[0]
 		//slope.selectAll("dot").data.enter().append("circle")
 		//.filter(d=>d.title == "Shrek SuperSlam")
 		var gamedata = [];
@@ -27,38 +27,55 @@ function CreateSlope()
 
 		console.log(gamedata);
 
-		yDomain = [d3.max(gamedata)[0],d3.min(gamedata)[0]];
+		yDomain = [d3.max(gamedata,s=>s[0]),d3.min(gamedata,s=>s[0])];
 		xScale = d3.scalePoint().domain(d3.range(gamedata.length)).range([padding,slopeWidth-padding])
 		yScale = d3.scaleLog().domain(yDomain).range([padding,slopeHeight-padding])
 
+		graph = slope.append('g').attr('x',slope.node().clientWidth/2).attr('y',slope.node().clientHeight/2)
 		
-		slope.selectAll("circle").data(gamedata).enter()
+		/*
+		circles = graph.selectAll("circle").data(gamedata).enter()
 		.append('circle')
-		.attr('class','point')
 		.attr('r',5)
 		.attr('cx',d=>xScale(d[2]))
 		.attr('cy',d=>yScale(d[0]));
-		
+		*/
 
-		slope.selectAll("text").data(gamedata).enter()
-		.append('text')
-		.attr('class','point-text')
-		.attr('font-size',14)
-		.attr('x',d=>xScale(d[2]))
-		.attr('y',d=>yScale(d[0]))
-		.attr("transform","translate(0,-10)")
-		.text(d=>d[0]);
-		/*
-		slope.append("path")
+
+		console.log(d3.max(gamedata,s=>s[0]))
+	    const singleLine = d3.line()
+	                    .x(d => xScale(d[2]))
+	                    .y(d => yScale(d[0]))  
+	                    .curve(d3.curveLinear);
+
+		graph.append("path")
 	      .datum(gamedata)
 	      .attr("fill", "none")
 	      .attr("stroke", "red")
-	      .attr("stroke-width", 1.5)
-	      .attr("d", d3.line()
-	        .x(function(d) { return x(d=>xScale(d[2])) })
-	        .y(function(d) { return y(d=>yScale(d[0])) })
-	        );
-	        */
-	});
+	      .attr("stroke-width", 3)
+	      .attr("d", singleLine);
+
+	     
+	   graph.selectAll("rect").data(gamedata).enter()
+		.append('rect')
+				.attr('y',padding*.75)
+				.attr('x',d => (xScale(d[2])-(slopeHeight/80)/2))
+				.attr('width',slopeHeight/80)
+				.attr('height',slopeHeight-padding)
+				.attr('stroke', 'black')
+				.attr('fill', 'black');
+
+				graph.selectAll("text").data(gamedata).enter()
+		.append('text')
+		.attr('class','point-text')
+		.attr('font-size',10)
+		.attr('fill','grey')
+		.attr('x',d=>xScale(d[2])-(slopeHeight/80))
+		.attr('y',padding*.75)
+		.attr("transform","translate(0,-10)")
+		.text(d=>d3.format(".1f")(d[0]));
+		
+
+  		});
 }
 
