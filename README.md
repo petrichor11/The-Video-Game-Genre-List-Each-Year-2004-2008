@@ -1,4 +1,6 @@
 # Project-Sebastian-Liang-Jonathan-Chance
 
 
-We will Include everything temporiarly 
+The purpose of this project is to look at video game analytics based on each genre. The data set will be broken down by genre, release year, sales, rating and the console it was released on. We will be building a visual analytic dashboard to showcase the different aspects of our data. This will be done using bar charts, pie charts, line charts and bubble charts.
+A bubble chart will be used to represent the number of games released on that console that year, from here each bubble can be clicked on to get a pie chart breakdown of the number of games in each genre that was released that year. Clicking on each section of the pie chart shows you a bar chart breakdown of the ratings of each of the games released in that genre that year, in addition a line chart showing the sales of the games in that specific genre over all of the years will be created.
+
