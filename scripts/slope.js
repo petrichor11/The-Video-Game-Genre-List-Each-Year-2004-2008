@@ -1,4 +1,4 @@
-function CreateSlope()
+function CreateSlope(chartTitle)
 {
 	var slope = d3.select(".slope");
 	var slopeWidth = slope.node().clientWidth;
@@ -8,7 +8,7 @@ function CreateSlope()
 	d3.csv('/data/video_games.csv',d3.autoType).then(data => {
 		console.log(data);
 
-		var game = data.filter(d=>d.Title == "Super Mario 64 DS")[0]
+		var game = data.filter(d=>d.Title == chartTitle)[0]
 		//slope.selectAll("dot").data.enter().append("circle")
 		//.filter(d=>d.title == "Shrek SuperSlam")
 		var gamedata = [];
