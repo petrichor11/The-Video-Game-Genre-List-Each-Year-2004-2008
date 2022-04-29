@@ -1,9 +1,11 @@
-var width = 1400
-var height = 1400
+
+
+var width;
+var height;
 //var innerWidth = width - margin.left - margin.right;
 //var innerHeight = height - margin.top - margin.bottom;
 var margin = 50
-var radius = (Math.min(width, height) / 8) - margin
+var radius// = (Math.min(width, height)) - margin
 var color;
 var svg = d3.select(".bubble")
 
@@ -28,6 +30,12 @@ function drawPieChart()
 
 	// fixing code
 	var gameData;		//.filter( d => +d.YearReleased == '2005');
+	var slope = d3.select(".bubble");
+	width = slope.node().clientWidth;
+	height = slope.node().clientHeight;
+	radius = (Math.min(width, height)/4) - margin
+
+	console.log("Width: " ,width, "Height: ", height, "Radius: " ,radius);
 
 	d3.csv('/data/video_games.csv',d3.autoType).then(data => {
 		console.log(data);
@@ -49,7 +57,7 @@ function drawPieChart()
 		.attr("width", width)
 		.attr("height", height)
 		.append("g")
-		.attr("transform", `translate(${width/2}, ${height/4})`);
+		.attr("transform", `translate(${width/2}, ${height/2})`);
 	
 		// create 2 data_set
 		//var data1 = {a: 9, b: 20, c:30, d:8, e:12}
@@ -111,23 +119,23 @@ function drawPieChart()
 
 		}
 
-		svg.append("circle").attr("cx",300).attr("cy",-330).attr("r", 6).style("fill", "#666666")
-		svg.append("circle").attr("cx",300).attr("cy",-300).attr("r", 6).style("fill", "#1b9e77")
-		svg.append("circle").attr("cx",300).attr("cy",-270).attr("r", 6).style("fill", "#d95f02")
-		svg.append("circle").attr("cx",300).attr("cy",-240).attr("r", 6).style("fill", "#7570b3")
-		svg.append("circle").attr("cx",300).attr("cy",-210).attr("r", 6).style("fill", "#e7298a")
-		svg.append("circle").attr("cx",300).attr("cy",-180).attr("r", 6).style("fill", "#66a61e")
-		svg.append("circle").attr("cx",300).attr("cy",-150).attr("r", 6).style("fill", "#e6ab02")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.47).attr("r", 6).style("fill", "#666666")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.425).attr("r", 6).style("fill", "#1b9e77")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.38).attr("r", 6).style("fill", "#d95f02")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.335).attr("r", 6).style("fill", "#7570b3")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.29).attr("r", 6).style("fill", "#e7298a")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.245).attr("r", 6).style("fill", "#66a61e")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.2).attr("r", 6).style("fill", "#e6ab02")
 
-		svg.append("text").attr("x", 320).attr("y", -330).text("Action").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", 320).attr("y", -300).text("Sports").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", 320).attr("y", -270).text("Strategy").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", 320).attr("y", -240).text("Role-Playing (RPG)").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", 320).attr("y", -210).text("Racing / Driving").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", 320).attr("y", -180).text("Adventure").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", 320).attr("y", -150).text("Simulation").style("font-size", "15px").attr("alignment-baseline","middle")
+		svg.append("text").attr("x", width*0.32).attr("y", -height*0.47).text("Action").style("font-size", "15px").attr("alignment-baseline","middle")
+		svg.append("text").attr("x", width*0.32).attr("y", -height*0.425).text("Sports").style("font-size", "15px").attr("alignment-baseline","middle")
+		svg.append("text").attr("x", width*0.32).attr("y", -height*0.38).text("Strategy").style("font-size", "15px").attr("alignment-baseline","middle")
+		svg.append("text").attr("x", width*0.32).attr("y",-height*0.335).text("Role-Playing (RPG)").style("font-size", "15px").attr("alignment-baseline","middle")
+		svg.append("text").attr("x", width*0.32).attr("y", -height*0.29).text("Racing / Driving").style("font-size", "15px").attr("alignment-baseline","middle")
+		svg.append("text").attr("x", width*0.32).attr("y", -height*0.245).text("Adventure").style("font-size", "15px").attr("alignment-baseline","middle")
+		svg.append("text").attr("x", width*0.32).attr("y", -height*0.2).text("Simulation").style("font-size", "15px").attr("alignment-baseline","middle")
 
-		svg.append("text").attr("x", -60).attr("y", -150).text("Nintendo DS").style("font-size", "20px").attr("alignment-baseline","middle")
+		svg.append("text").attr("x", 0 - width* 0.05).attr("y", -150).text("Nintendo DS").style("font-size", "20px").attr("alignment-baseline","middle")
 
 		console.log(dsGenreData);
 
@@ -199,6 +207,7 @@ function update(data) {
 		return(color(d.data)) })
 	.attr("stroke", "white")
 	.style("stroke-width", "2px")
+	.attr("transform", `translate(${0}, ${0})`)
 	.style("opacity", 1)
   
   
