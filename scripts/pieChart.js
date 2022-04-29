@@ -730,6 +730,7 @@ function update(data, num, size) {
 					}
 					console.log(`Click on ${message}`);
 					drawBarChart(year,message,15);
+					 CreateLine(year,message);
 					//drawLineChart(d.properties.name);
 				})
 	}
@@ -850,6 +851,7 @@ function update(data, num, size) {
 					}
 					console.log(`Click on ${message}`);
 					drawBarChart(year,message,15);
+					CreateLine(year,message);
 					//drawLineChart(d.properties.name);
 				})  
 	}
@@ -970,6 +972,7 @@ function update(data, num, size) {
 					}
 					console.log(`Click on ${message}`);
 					drawBarChart(year,message,15);
+					CreateLine(year,message);
 					//drawLineChart(d.properties.name);
 				})
 	}
@@ -1088,6 +1091,7 @@ function update(data, num, size) {
 					}
 					console.log(`Click on ${message}`);
 					drawBarChart(year,message,15);
+					CreateLine(year,message);
 					//drawLineChart(d.properties.name);
 				})
 

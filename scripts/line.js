@@ -20,6 +20,8 @@ function CreateLine(year,genre)
             var xScale = d3.scaleTime().domain([d3.min(years),d3.max(years)]).range([padding*1.5, (lineWidth-padding)]),
                 yScale = d3.scaleLinear().domain([0,d3.max(data_filter)*1.2]).range([lineHeight-padding, padding]);
         
+            lineSvg.selectAll("g").remove();
+
             var g = lineSvg.append("g")
                     .attr('x',lineWidth/2+padding).attr('y',lineHeight/2+padding);
         
@@ -30,7 +32,7 @@ function CreateLine(year,genre)
                .attr('text-anchor', 'middle')
                .style('font-family', 'Helvetica')
                .style('font-size', 20)
-               .text('Sales By Genre');
+               .text('Sales of '+genre+' Genre');
         
             //X label
             g.append('text')
