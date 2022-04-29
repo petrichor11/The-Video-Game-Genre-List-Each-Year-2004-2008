@@ -60,6 +60,17 @@ function drawBarChart(year)
          .attr("font-size", `${hPadding/5}px`)
          .text("Rating");
 
+         g.selectAll(".backbar")
+         .data(data_filter)
+         .enter().append("rect")
+         .attr("class", "backbar")
+         .attr("x", function(d) { return xScale(d.Title); })
+         .attr("y", function(d) { return yScale(d.ReviewScore); })
+         .attr("width", xScale.bandwidth())
+         .attr("transform","translate("+wPadding*.05+",0)")
+         .attr("fill","red")
+         .attr("height", function(d) { return height-hPadding*1.05 - yScale(d.ReviewScore); });
+
         g.selectAll(".bar")
          .data(data_filter)
          .enter().append("rect")
@@ -68,6 +79,9 @@ function drawBarChart(year)
          .attr("y", function(d) { return yScale(d.ReviewScore); })
          .attr("width", xScale.bandwidth())
          .attr("height", function(d) { return height-hPadding*1.05 - yScale(d.ReviewScore); });
+
+
+        
 		
 
 	var updateChart=function(data,selectionGroup)
