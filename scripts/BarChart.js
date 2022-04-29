@@ -27,7 +27,7 @@ function drawBarChart(year,genre,num)
 		
 
 		 var selectionGroup=year;
-		 var data_filter=data.filter(function(d){ return d.Year==selectionGroup&&d["Metadata.Genres"].includes(genre)}).sort((a,b)=>d3.descending(a.ReviewScore,b.ReviewScore)).slice(0,num);
+		 var data_filter=data.filter(function(d){ return d.Year==selectionGroup&&d["Genres"].includes(genre)}).sort((a,b)=>d3.descending(a.ReviewScore,b.ReviewScore)).slice(0,num);
          console.log(data_filter)
         xScale.domain(data_filter.map(function(d) { 
 		return d.Title; }));
