@@ -1,4 +1,4 @@
-function drawBarChart(year)
+function drawBarChart(year,genre,num)
 {
 
     var svg = d3.select(".bar"),
@@ -13,9 +13,10 @@ function drawBarChart(year)
        .attr("x", (width)/2-wPadding)
        .attr("y", height/10)
        .attr("font-size", `${wPadding/4}px`)
-       .text("Video Games Rating")
+        .attr('fill','grey')
+       .text("Video Games Rating");
 
-    var xScale = d3.scaleBand().range([wPadding, width-wPadding]).padding(0.4),
+    var xScale = d3.scaleBand().range([wPadding, width-wPadding]).padding(0.6),
         yScale = d3.scaleLinear().range([height-hPadding, hPadding]);
 
     var g = svg.append("g").attr("x",width/2).attr("y",height/2);
@@ -24,7 +25,7 @@ function drawBarChart(year)
     d3.csv("data/video_games.csv").then(data=> {
 		
 		 var selectionGroup=year;
-		 var data_filter=data.filter(function(d){ return d.Year==selectionGroup}).sort((a,b)=>d3.descending(a.ReviewScore,b.ReviewScore))
+		 var data_filter=data.filter(function(d){ return d.Year==selectionGroup&&d["Metadata.Genres"].includes(genre)}).sort((a,b)=>d3.descending(a.ReviewScore,b.ReviewScore)).slice(0,num);
          console.log(data_filter)
         xScale.domain(data_filter.map(function(d) { 
 		return d.Title; }));
@@ -33,12 +34,20 @@ function drawBarChart(year)
 
 		 g.append("g")
          .attr("transform", "translate(0"+`,${height-hPadding})`)
-         .call(d3.axisBottom(xScale))
+         .call(d3.axisBottom(xScale).tickFormat(d=>{
+            if(d.length > 15)
+            {
+               return d.substring(0,15).trim()+"...";
+            }
+            else
+                return d;
+        }))
          .selectAll("text")	
           .attr("font-size", `${hPadding/10}px`)
         .style("text-anchor", "end")
         .attr("dx", "-.8em")
         .attr("dy", "-.5em")
+        .attr('fill','grey')
         .attr("transform", "rotate(-65)");
 
         g.append("g")
@@ -47,7 +56,9 @@ function drawBarChart(year)
              return d;
          })
          .ticks(20))
-         .append("text")
+         .selectAll("text")
+         .attr('fill','grey')
+/*         .append("text")
          
          .attr("transform", "rotate(-90)")
 
@@ -58,7 +69,9 @@ function drawBarChart(year)
          .attr("text-anchor", "end")
          .attr("fill", "black")
          .attr("font-size", `${hPadding/5}px`)
-         .text("Rating");
+         .attr('fill','grey')
+         .text("Rating")*/
+;
 
          g.selectAll(".backbar")
          .data(data_filter)
@@ -68,8 +81,24 @@ function drawBarChart(year)
          .attr("y", function(d) { return yScale(d.ReviewScore); })
          .attr("width", xScale.bandwidth())
          .attr("transform","translate("+wPadding*.05+",0)")
+         .attr("id",(d,i)=>`back${i}`)
          .attr("fill","red")
-         .attr("height", function(d) { return height-hPadding*1.05 - yScale(d.ReviewScore); });
+         .attr("height", function(d) { return height-hPadding*1.05 - yScale(d.ReviewScore); })
+         .on('click',function(d) {
+                            CreateSlope(d.Title);
+                        })
+         .on('mouseover',function (d,i){
+            d3.select(this)
+               .classed('highlighted', true);
+            d3.select('#front'+i)
+                .classed('highlighted', true);
+         })
+         .on('mouseout',function (d,i){
+            d3.select(this)
+               .classed('highlighted', false);
+            d3.select('#front'+i)
+                .classed('highlighted', false);
+         });
 
         g.selectAll(".bar")
          .data(data_filter)
@@ -77,8 +106,24 @@ function drawBarChart(year)
          .attr("class", "bar")
          .attr("x", function(d) { return xScale(d.Title); })
          .attr("y", function(d) { return yScale(d.ReviewScore); })
+         .attr("id",(d,i)=>`front${i}`)
          .attr("width", xScale.bandwidth())
-         .attr("height", function(d) { return height-hPadding*1.05 - yScale(d.ReviewScore); });
+         .attr("height", function(d) { return height-hPadding*1.05 - yScale(d.ReviewScore); })
+          .on('click',function(d) {
+                            CreateSlope(d.Title);
+                        })
+         .on('mouseover',function (d,i){
+            d3.select(this)
+               .classed('highlighted', true);
+            d3.select('#back'+i)
+                .classed('highlighted', true);
+         })
+         .on('mouseout',function (d,i){
+            d3.select(this)
+               .classed('highlighted', false);
+            d3.select('#back'+i)
+                .classed('highlighted', false);
+         });
 
 
         

@@ -3,10 +3,12 @@ function CreateSlope(chartTitle)
 	var slope = d3.select(".slope");
 	var slopeWidth = slope.node().clientWidth;
 	var slopeHeight = slope.node().clientHeight;
-	var padding = slopeHeight/10;
+	var padding = slopeHeight/20;
+
+	console.log(chartTitle);
 
 	d3.csv('/data/video_games.csv',d3.autoType).then(data => {
-		console.log(data);
+		//console.log(data);
 
 		var game = data.filter(d=>d.Title == chartTitle)[0]
 		//slope.selectAll("dot").data.enter().append("circle")
@@ -25,11 +27,13 @@ function CreateSlope(chartTitle)
 				}
 		}
 
-		console.log(gamedata);
+		//console.log(gamedata);
 
 		yDomain = [d3.max(gamedata,s=>s[0]),d3.min(gamedata,s=>s[0])];
 		xScale = d3.scalePoint().domain(d3.range(gamedata.length)).range([padding,slopeWidth-padding])
 		yScale = d3.scaleLog().domain(yDomain).range([padding,slopeHeight-padding])
+
+		slope.select('g').remove();
 
 		graph = slope.append('g').attr('x',slope.node().clientWidth/2).attr('y',slope.node().clientHeight/2)
 		
@@ -42,7 +46,7 @@ function CreateSlope(chartTitle)
 		*/
 
 
-		console.log(d3.max(gamedata,s=>s[0]))
+		//console.log(d3.max(gamedata,s=>s[0]))
 	    const singleLine = d3.line()
 	                    .x(d => xScale(d[2]))
 	                    .y(d => yScale(d[0]))  
