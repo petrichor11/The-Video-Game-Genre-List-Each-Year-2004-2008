@@ -24,6 +24,17 @@
           clear: both;
         }
         .highlighted {stroke: white;}
+      #tooltip {
+            visibility: hidden;
+
+            border:1px solid gray;
+            border-radius:5px;
+            width: auto;
+            height: auto;
+            background-color: white;
+            position:absolute;
+            padding:10px;
+                }
       }
     </style>
   </head>
@@ -43,13 +54,14 @@
         <svg class="slope" width="100%"></svg>
       </div>
 </div>
+<div id='tooltip'></div>
 <script type="text/javascript">
   ['DOMContentLoaded'].forEach(function(event){
     window.addEventListener(event, function() {
     //Add your script functions here, they'll be called when the page is initially loaded for now
     CreateSlope("Super Mario 64 DS");
     drawPieChart();
-    drawBarChart(2008,"Action",15);
+    drawBarChart(2007,"Action",15);
 });
 }, true);
 </script>

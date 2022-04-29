@@ -5,7 +5,7 @@ function CreateSlope(chartTitle)
 	var slopeHeight = slope.node().clientHeight;
 	var padding = slopeHeight/20;
 
-	console.log(chartTitle);
+	//console.log(chartTitle);
 
 	d3.csv('/data/video_games.csv',d3.autoType).then(data => {
 		//console.log(data);
@@ -56,7 +56,7 @@ function CreateSlope(chartTitle)
 	      .datum(gamedata)
 	      .attr("fill", "none")
 	      .attr("stroke", "red")
-	      .attr("stroke-width", 3)
+	      .attr("stroke-width", slopeHeight/120)
 	      .attr("d", singleLine);
 
 	     
@@ -72,12 +72,13 @@ function CreateSlope(chartTitle)
 				graph.selectAll("text").data(gamedata).enter()
 		.append('text')
 		.attr('class','point-text')
-		.attr('font-size',10)
+		.attr('font-size',padding/3)
 		.attr('fill','grey')
-		.attr('x',d=>xScale(d[2])-(slopeHeight/80))
+		.attr('x',d=>xScale(d[2])-(slopeHeight/80)/5)
 		.attr('y',padding*.75)
-		.attr("transform","translate(0,-10)")
-		.text(d=>d3.format(".1f")(d[0]));
+		.attr("transform","translate(0,"+-padding/5+")")
+		.style("text-anchor", "middle")
+		.text(d=>d3.format(".0f")(d[0]));
 		
 
   		});

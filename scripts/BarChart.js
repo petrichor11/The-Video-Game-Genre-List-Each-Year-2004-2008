@@ -10,11 +10,12 @@ function drawBarChart(year,genre,num)
 
     svg.append("text")
        //.attr("transform", "translate(100,0)")
-       .attr("x", (width)/2-wPadding)
+       .attr("x", (width)/2)
        .attr("y", height/10)
        .attr("font-size", `${wPadding/4}px`)
         .attr('fill','grey')
-       .text("Video Games Rating");
+       .text("Top "+num+" Video Games Ratings "+`(${year})`)
+       .style("text-anchor", "middle");
 
     var xScale = d3.scaleBand().range([wPadding, width-wPadding]).padding(0.6),
         yScale = d3.scaleLinear().range([height-hPadding, hPadding]);
@@ -24,6 +25,7 @@ function drawBarChart(year,genre,num)
 
     d3.csv("data/video_games.csv").then(data=> {
 		
+
 		 var selectionGroup=year;
 		 var data_filter=data.filter(function(d){ return d.Year==selectionGroup&&d["Metadata.Genres"].includes(genre)}).sort((a,b)=>d3.descending(a.ReviewScore,b.ReviewScore)).slice(0,num);
          console.log(data_filter)
@@ -92,13 +94,31 @@ function drawBarChart(year,genre,num)
                .classed('highlighted', true);
             d3.select('#front'+i)
                 .classed('highlighted', true);
+            d3.select('#text'+i)
+                .style("visibility", "initial")
          })
          .on('mouseout',function (d,i){
             d3.select(this)
                .classed('highlighted', false);
             d3.select('#front'+i)
                 .classed('highlighted', false);
+            d3.select('#text'+i)
+                .style("visibility", "hidden")
          });
+
+
+         g.selectAll(".barText")
+         .data(data_filter)
+         .enter().append("text")
+         .attr("id",(d,i)=>`text${i}`)
+         .attr("x", function(d) { return xScale(d.Title); })
+         .attr("y", function(d) { return yScale(d.ReviewScore)-hPadding/10; })
+         .attr("class","barText")
+         .attr("font-size", `${hPadding/6}px`)
+         .attr("fill","grey")
+         .attr("hidden","true")
+         .style("visibility", "hidden")
+         .text(d=>d.ReviewScore);
 
         g.selectAll(".bar")
          .data(data_filter)
@@ -117,12 +137,16 @@ function drawBarChart(year,genre,num)
                .classed('highlighted', true);
             d3.select('#back'+i)
                 .classed('highlighted', true);
+            d3.select('#text'+i)
+                .style("visibility", "initial")
          })
          .on('mouseout',function (d,i){
             d3.select(this)
                .classed('highlighted', false);
             d3.select('#back'+i)
                 .classed('highlighted', false);
+            d3.select('#text'+i)
+                .style("visibility", "hidden")
          });
 
 
