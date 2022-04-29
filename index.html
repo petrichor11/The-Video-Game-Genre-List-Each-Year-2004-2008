@@ -5,9 +5,7 @@
     <script src='https://d3js.org/d3.v5.min.js'></script>
     <script src='scripts/slope.js'></script>
     <script src='scripts/pieChart.js'></script>
-    <script src='scripts/BarChart.js'></script>
     <style>
-      body{background-color: ghostwhite;}
       svg {
             height: 75%;
             display: block;
@@ -23,45 +21,47 @@
           display: table;
           clear: both;
         }
-        .highlighted {stroke: white;}
-      #tooltip {
-            visibility: hidden;
 
-            border:1px solid gray;
-            border-radius:5px;
-            width: auto;
-            height: auto;
-            background-color: white;
-            position:absolute;
-            padding:10px;
-                }
+    #tooltip {
+    visibility: hidden;
+    
+    border:1px solid gray;
+    border-radius:5px;
+    width: auto;
+    height: auto;
+    background-color: white;
+    position:absolute;
+    padding:10px;
+    
+  }
+
     </style>
   </head>
   <body>
+    <input id='year-input' type='number' value='2004' min='2004' max='2008' onchange='drawPieChart();'/>
     <div class="main">
       <svg class="bubble" width="75%"></svg> 
     </div>
     <div class="row">
       <div class="column">
-        <svg class="line" width="100%"></svg>
+        <svg class="bar" width="100%"></svg>
       </div>
 
       <div class="column">
-        <svg class="bar" width="100%"></svg>
+        <svg class="line" width="100%"></svg>
       </div>
       <div class="column">
         <svg class="slope" width="100%"></svg>
       </div>
 </div>
-<div id='tooltip'></div>
 <script type="text/javascript">
-  ['DOMContentLoaded'].forEach(function(event){
-    window.addEventListener(event, function() {
+  document.addEventListener('DOMContentLoaded', function() {
     //Add your script functions here, they'll be called when the page is initially loaded for now
-    //CreateSlope("Super Mario 64 DS");
+    CreateSlope("Super Mario 64 DS");
     drawPieChart();
-    //
-});
-}, true);
+}, false);
 </script>
+
+<div id='tooltip'></div>
+
   </body>
