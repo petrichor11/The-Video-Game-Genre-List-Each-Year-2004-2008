@@ -600,6 +600,7 @@ function update(data, num, size) {
 					break;
 				}
 				console.log(`Click on ${message}`);
+				drawBarChart(year,message,15);
 				//drawLineChart(d.properties.name);
 			})
 
@@ -720,6 +721,7 @@ function update(data, num, size) {
 						break;
 					}
 					console.log(`Click on ${message}`);
+					drawBarChart(year,message,15);
 					//drawLineChart(d.properties.name);
 				})
 	}
@@ -839,6 +841,7 @@ function update(data, num, size) {
 						break;
 					}
 					console.log(`Click on ${message}`);
+					drawBarChart(year,message,15);
 					//drawLineChart(d.properties.name);
 				})  
 	}
@@ -958,6 +961,7 @@ function update(data, num, size) {
 						break;
 					}
 					console.log(`Click on ${message}`);
+					drawBarChart(year,message,15);
 					//drawLineChart(d.properties.name);
 				})
 	}
@@ -1075,6 +1079,7 @@ function update(data, num, size) {
 						break;
 					}
 					console.log(`Click on ${message}`);
+					drawBarChart(year,message,15);
 					//drawLineChart(d.properties.name);
 				})
 

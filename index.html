@@ -5,7 +5,10 @@
     <script src='https://d3js.org/d3.v5.min.js'></script>
     <script src='scripts/slope.js'></script>
     <script src='scripts/pieChart.js'></script>
+    <script src='scripts/BarChart.js'></script>
+    <script src='scripts/line.js'></script>
     <style>
+      body{background-color: ghostwhite;}
       svg {
             height: 75%;
             display: block;
@@ -21,7 +24,7 @@
           display: table;
           clear: both;
         }
-
+        .highlighted {stroke: white;}        
     #tooltip {
     visibility: hidden;
     
@@ -44,11 +47,11 @@
     </div>
     <div class="row">
       <div class="column">
-        <svg class="bar" width="100%"></svg>
+        <svg class="line" width="100%"></svg>
       </div>
 
       <div class="column">
-        <svg class="line" width="100%"></svg>
+        <svg class="bar" width="100%"></svg>
       </div>
       <div class="column">
         <svg class="slope" width="100%"></svg>
@@ -57,8 +60,9 @@
 <script type="text/javascript">
   document.addEventListener('DOMContentLoaded', function() {
     //Add your script functions here, they'll be called when the page is initially loaded for now
-    CreateSlope("Super Mario 64 DS");
+    //CreateSlope("Super Mario 64 DS");
     drawPieChart();
+    CreateLine();
 }, false);
 </script>
 
