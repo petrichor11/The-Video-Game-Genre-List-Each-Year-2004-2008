@@ -28,10 +28,11 @@ function CreateSlope(chartTitle)
 		}
 
 		//console.log(gamedata);
+	    var div = d3.select("#tooltip");
 
 		yDomain = [d3.max(gamedata,s=>s[0]),d3.min(gamedata,s=>s[0])];
 		xScale = d3.scalePoint().domain(d3.range(gamedata.length)).range([padding,slopeWidth-padding])
-		yScale = d3.scaleLog().domain(yDomain).range([padding,slopeHeight-padding])
+		yScale = d3.scaleLog().domain(yDomain).range([padding*2,slopeHeight-padding*2])
 
 		slope.select('g').remove();
 
@@ -62,12 +63,31 @@ function CreateSlope(chartTitle)
 	     
 	   graph.selectAll("rect").data(gamedata).enter()
 		.append('rect')
-				.attr('y',padding*.75)
+				.attr('y',padding*2)
 				.attr('x',d => (xScale(d[2])-(slopeHeight/80)/2))
 				.attr('width',slopeHeight/80)
 				.attr('height',slopeHeight-padding)
 				.attr('stroke', 'black')
-				.attr('fill', 'black');
+				.attr('fill', 'black')
+		.on('mouseover', function(d,i) {
+			div.transition()
+                   .duration(50)
+                   .style("visibility", "initial");
+            div.html(d[1])
+                 .style("left", (d3.event.pageX+10) + "px")
+                 .style("top", (d3.event.pageY-10) + "px");
+		})
+		.on('mousemove', function(d,i) {
+                div.style("left", (d3.event.pageX+10) + "px")
+                 .style("top", (d3.event.pageY-10) + "px");
+        })
+		.on('mouseout', function(d,i) {
+				//console.log(`Mouseout on ${d.properties.name}`);
+		
+			   div.style('visibility', 'hidden');
+				
+			   
+			}) 
 
 				graph.selectAll("text").data(gamedata).enter()
 		.append('text')
@@ -75,10 +95,18 @@ function CreateSlope(chartTitle)
 		.attr('font-size',padding/3)
 		.attr('fill','grey')
 		.attr('x',d=>xScale(d[2])-(slopeHeight/80)/5)
-		.attr('y',padding*.75)
+		.attr('y',padding*2)
 		.attr("transform","translate(0,"+-padding/5+")")
 		.style("text-anchor", "middle")
 		.text(d=>d3.format(".0f")(d[0]));
+
+		graph
+		.append('text')
+		.text("Play Times: "+chartTitle)
+		.attr('x',slopeWidth/2)
+		.attr('y',padding)
+		.attr('fill','grey')
+		.style("text-anchor", "middle");
 		
 
   		});
