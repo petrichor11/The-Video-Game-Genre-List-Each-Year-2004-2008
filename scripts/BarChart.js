@@ -8,6 +8,7 @@ function drawBarChart(year,genre,num)
         wPadding = width*.15
         hPadding = height*.15
 
+    svg.selectAll("text").remove()    
     svg.append("text")
        //.attr("transform", "translate(100,0)")
        .attr("x", (width)/2)
@@ -19,6 +20,8 @@ function drawBarChart(year,genre,num)
 
     var xScale = d3.scaleBand().range([wPadding, width-wPadding]).padding(0.6),
         yScale = d3.scaleLinear().range([height-hPadding, hPadding]);
+
+    svg.selectAll("g").remove()
 
     var g = svg.append("g").attr("x",width/2).attr("y",height/2);
                //.attr("transform", "translate(" + width/2 + "," + height/2 + ")");
