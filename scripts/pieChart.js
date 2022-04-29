@@ -65,6 +65,14 @@ function drawPieChart()
 		.attr("transform", `translate(${width/2}, ${height/2})`);
 
 
+		svg
+		.append('text')
+		.text("Number of Games in each Genre by Console : ")
+		.attr('x',0)
+		.attr('y',-height/3)
+		.attr('fill','grey')
+		.style("font-size", "30px")
+		.style("text-anchor", "middle");
 
 	
 		// create 2 data_set
