@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function drawPieChart()
 {
-
+	svg.selectAll('*').remove();
 	// fixing code
 	var gameData;		//.filter( d => +d.YearReleased == '2005');
 	var slope = d3.select(".bubble");
@@ -41,7 +41,6 @@ function drawPieChart()
 	console.log("Width: " ,width, "Height: ", height, "Radius: " ,radius);
 
 
-
 	d3.csv('/data/video_games.csv',d3.autoType).then(data => {
 		console.log(data);
 
@@ -49,13 +48,14 @@ function drawPieChart()
 
 
 		//const svg = d3.select('#bubble');
-
-
+ 
 
 		// The radius of the pieplot is half the width or half the height (smallest one). I subtract a bit of margin.
 		//var radius = Math.min(width, height) / 2 - margin
 
 		// append the svg object to the div called 'my_dataviz'
+
+
 		
 		svg = d3.select(".bubble")
 		.append("svg")
@@ -63,6 +63,9 @@ function drawPieChart()
 		.attr("height", height)
 		.append("g")
 		.attr("transform", `translate(${width/2}, ${height/2})`);
+
+
+
 	
 		// create 2 data_set
 		//var data1 = {a: 9, b: 20, c:30, d:8, e:12}
@@ -71,8 +74,8 @@ function drawPieChart()
 		console.log(gameData);
 
 
-		//year = d3.select('#year-input').property('value');
-		year = "2006";
+		year = d3.select('#year-input').property('value');
+		//year = "2006";
 
 		var data3 = gameData.filter( d => +d.Year == year);
 
@@ -392,6 +395,9 @@ function drawPieChart()
 // A function that create / update the plot for a given variable:
 function update(data, num, size) {
 
+
+
+
 	
 	// Compute the position of each group on the pie:
 	var pie = d3.pie()
@@ -472,6 +478,9 @@ function update(data, num, size) {
 	  .data(data_ready)
 	*/
 	// Build the pie chart: Basically, each part of the pie is a path that we build using the arc function.
+
+
+
 
 	if(num == 1)
 	{
@@ -591,7 +600,6 @@ function update(data, num, size) {
 					break;
 				}
 				console.log(`Click on ${message}`);
-				drawBarChart(2007,message,15);
 				//drawLineChart(d.properties.name);
 			})
 
@@ -712,7 +720,6 @@ function update(data, num, size) {
 						break;
 					}
 					console.log(`Click on ${message}`);
-					drawBarChart(2007,message,15);
 					//drawLineChart(d.properties.name);
 				})
 	}
@@ -832,7 +839,6 @@ function update(data, num, size) {
 						break;
 					}
 					console.log(`Click on ${message}`);
-					drawBarChart(2007,message,15);
 					//drawLineChart(d.properties.name);
 				})  
 	}
@@ -952,7 +958,6 @@ function update(data, num, size) {
 						break;
 					}
 					console.log(`Click on ${message}`);
-					drawBarChart(2007,message,15);
 					//drawLineChart(d.properties.name);
 				})
 	}
@@ -1070,7 +1075,6 @@ function update(data, num, size) {
 						break;
 					}
 					console.log(`Click on ${message}`);
-					drawBarChart(2007,message,15);
 					//drawLineChart(d.properties.name);
 				})
 
