@@ -46,7 +46,7 @@ accessed the user will first select what year they want to display. By clicking 
 graphs which will be the line chart and the bar chart. The line chart allows the user to see the sales of that given system and genre selection. With the 
 bar chart will show each game within that console selected and its reviewing score the interaction will show that a number of the score will be 
 presented.By clicking on each section of the bar chart the parallel coordinates chart will display. This chart is where all the playtimes of that specific 
-game will be presented. There wasnt much of an algorithm that was needed in order to support our idiom but was just on mouse click events that call functions to build each chart.
+game will be presented. Mousing over a bar in the playtimes chart will show the column title. There was not much of an algorithm that was needed in order to support our idiom but was just on mouse click events that call functions to build each chart.
 
 Include screenshots detailing  the idioms in this section, to help the reader understand what you have done.
 ![StepResult](images/Stepone.png)
@@ -58,7 +58,7 @@ Include screenshots detailing  the idioms in this section, to help the reader un
 #
 ## Reflections 
 When looking from our project propsal to how our final product came to be there were alot of trial error that was brought up where the team was able to see 
-the capabilities to limitations that the were faced. Realistically the propsal was not to far fetched as we tried to disect all the information that made sense for each graph to work and ofcourse with the meeting with the proffessor helped shaped our project to where it is now. Making sure that our teammates had a similar layout structure for the graphs made it very easy for integration portion. Overall our team worked very efficiently in making sure each delieverable was set. 
+the capabilities to limitations that the were faced. Realistically the propsal was not to far fetched as we tried to disect all the information that made sense for each graph to work and ofcourse with the meeting with the professor helped shaped our project to where it is now. Making sure that our teammates had a similar layout structure for the graphs made it very easy for integration portion. Overall our team worked very efficiently in making sure each delieverable was set. 
 #
 ## Team WorkLoad
 
