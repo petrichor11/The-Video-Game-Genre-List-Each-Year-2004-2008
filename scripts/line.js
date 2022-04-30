@@ -39,7 +39,7 @@ function CreateLine(year,genre)
             //X label
             g.append('text')
                 .attr('x', lineWidth/2)
-                .attr('y', lineHeight-hPadding/4)
+                .attr('y', lineHeight-hPadding/2)
         
                 .attr('text-anchor', 'middle')
                 //.style('font-family', 'Helvetica')

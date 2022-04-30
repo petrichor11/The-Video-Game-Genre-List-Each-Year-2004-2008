@@ -62,6 +62,15 @@ function CreateSlope(chartTitle)
 	      .attr("stroke-width", slopeHeight/120)
 	      .attr("d", singleLine);
 
+	   var columnTitle = graph.append("text")
+	   			.attr('class','point-text')
+		.attr('font-size',padding/2)
+		.attr('fill','grey')
+				.attr('x',slopeWidth/2)
+		.attr('y',slopeHeight-hPadding/2)
+		.style("text-anchor", "middle")
+		.style('visibility', 'hidden');
+		//.text("AAAAAAAAAAA")
 	     
 	   graph.selectAll("rect").data(gamedata).enter()
 		.append('rect')
@@ -72,21 +81,18 @@ function CreateSlope(chartTitle)
 				.attr('stroke', 'black')
 				.attr('fill', 'black')
 		.on('mouseover', function(d,i) {
-			div.transition()
+			columnTitle.transition()
                    .duration(50)
                    .style("visibility", "initial");
-            div.html(d[1])
-                 .style("left", (d3.event.pageX+10) + "px")
-                 .style("top", (d3.event.pageY-10) + "px");
+           	columnTitle.text(d[1]);
 		})
-		.on('mousemove', function(d,i) {
+		/*.on('mousemove', function(d,i) {
                 div.style("left", (d3.event.pageX+10) + "px")
-                 .style("top", (d3.event.pageY-10) + "px");
-        })
+                 .style("top", (d3.event.pageY-10) + "px");*/
 		.on('mouseout', function(d,i) {
 				//console.log(`Mouseout on ${d.properties.name}`);
 		
-			   div.style('visibility', 'hidden');
+			   columnTitle.style('visibility', 'hidden');
 				
 			   
 			}) 
