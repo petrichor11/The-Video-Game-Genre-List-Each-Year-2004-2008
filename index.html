@@ -9,6 +9,7 @@
     <script src='scripts/line.js'></script>
     <style>
       body{background-color: ghostwhite;}
+      h1,p {text-align: center; fill: gray;}
       svg {
             height: 75%;
             display: block;
@@ -42,13 +43,17 @@
   </head>
   <body>
 
-
+    <div style="fill:gray;">
     <h1>Game Genre's Through the years</h1>
+    <p>
+
       &nbsp;
       Are you interested in video games!? Take a look at how geners of video games have changed throughout the years. Starting wih the pie chart, each chart represents a console with the size of the pie chart representing the number of games that were released that year. Each slice of the pie represents a genre, clicking any of these slices will show you the top rated games that were released for that genre for that year. From here the you can click on any of the games to recieve a break down of the ammount of time players have spent playing that game, this shows many stats, from the time it takes for a casual player to beat the game to the average speed run times of the choosen game. Lastly you can view the trend of a genre over the years.
       &nbsp;
 
          &nbsp; <br/><br/>&nbsp;
+    </p>
+  </div>
 
     <input id='year-input' type='number' value='2004' min='2004' max='2008' onchange='drawPieChart();'/>
     <div class="main">
