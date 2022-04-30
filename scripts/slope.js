@@ -4,6 +4,8 @@ function CreateSlope(chartTitle)
 	var slopeWidth = slope.node().clientWidth;
 	var slopeHeight = slope.node().clientHeight;
 	var padding = slopeHeight/20;
+	var hPadding = slopeHeight*0.15
+	var wPadding = slopeWidth*0.15
 
 	//console.log(chartTitle);
 
@@ -32,7 +34,7 @@ function CreateSlope(chartTitle)
 
 		yDomain = [d3.max(gamedata,s=>s[0]),d3.min(gamedata,s=>s[0])];
 		xScale = d3.scalePoint().domain(d3.range(gamedata.length)).range([padding,slopeWidth-padding])
-		yScale = d3.scaleLog().domain(yDomain).range([padding*2,slopeHeight-padding*2])
+		yScale = d3.scaleLog().domain(yDomain).range([hPadding,slopeHeight-hPadding])
 
 		slope.select('g').remove();
 
@@ -63,10 +65,10 @@ function CreateSlope(chartTitle)
 	     
 	   graph.selectAll("rect").data(gamedata).enter()
 		.append('rect')
-				.attr('y',padding*2)
+				.attr('y',hPadding)
 				.attr('x',d => (xScale(d[2])-(slopeHeight/80)/2))
 				.attr('width',slopeHeight/80)
-				.attr('height',slopeHeight-padding)
+				.attr('height',slopeHeight-hPadding*2)
 				.attr('stroke', 'black')
 				.attr('fill', 'black')
 		.on('mouseover', function(d,i) {
@@ -95,7 +97,7 @@ function CreateSlope(chartTitle)
 		.attr('font-size',padding/3)
 		.attr('fill','grey')
 		.attr('x',d=>xScale(d[2])-(slopeHeight/80)/5)
-		.attr('y',padding*2)
+		.attr('y',hPadding)
 		.attr("transform","translate(0,"+-padding/5+")")
 		.style("text-anchor", "middle")
 		.text(d=>d3.format(".0f")(d[0]));
@@ -104,7 +106,8 @@ function CreateSlope(chartTitle)
 		.append('text')
 		.text("Play Times: "+chartTitle)
 		.attr('x',slopeWidth/2)
-		.attr('y',padding)
+		.attr('y',slopeHeight/10)
+		.style('font-size', `${hPadding/4}px`)
 		.attr('fill','grey')
 		.style("text-anchor", "middle");
 		

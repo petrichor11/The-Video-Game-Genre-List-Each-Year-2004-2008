@@ -67,12 +67,13 @@ function drawPieChart()
 
 		svg
 		.append('text')
-		.text("Number of Games in each Genre by Console : ")
+		.text("Number of Games in each Genre by Console: ")
 		.attr('x',0)
 		.attr('y',-height/3)
 		.attr('fill','grey')
 		.style("font-size", "30px")
-		.style("text-anchor", "middle");
+		.style("text-anchor", "middle")
+		.attr('fill','grey');
 
 	
 		// create 2 data_set
@@ -295,13 +296,13 @@ function drawPieChart()
 		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.245).attr("r", 6).style("fill", "#B43757")
 		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.2).attr("r", 6).style("fill", "#800000")
 
-		svg.append("text").attr("x", width*0.32).attr("y", -height*0.47).text("Action").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", width*0.32).attr("y", -height*0.425).text("Sports").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", width*0.32).attr("y", -height*0.38).text("Strategy").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", width*0.32).attr("y",-height*0.335).text("Role-Playing (RPG)").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", width*0.32).attr("y", -height*0.29).text("Racing / Driving").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", width*0.32).attr("y", -height*0.245).text("Adventure").style("font-size", "15px").attr("alignment-baseline","middle")
-		svg.append("text").attr("x", width*0.32).attr("y", -height*0.2).text("Simulation").style("font-size", "15px").attr("alignment-baseline","middle")
+		svg.append("text").attr("x", width*0.32).attr('fill','grey').attr("y", -height*0.47).text("Action").style("font-size", "15px").attr("alignment-baseline","middle").attr('fill','grey')
+		svg.append("text").attr("x", width*0.32).attr('fill','grey').attr("y", -height*0.425).text("Sports").style("font-size", "15px").attr("alignment-baseline","middle").attr('fill','grey')
+		svg.append("text").attr("x", width*0.32).attr('fill','grey').attr("y", -height*0.38).text("Strategy").style("font-size", "15px").attr("alignment-baseline","middle").attr('fill','grey')
+		svg.append("text").attr("x", width*0.32).attr('fill','grey').attr("y",-height*0.335).text("Role-Playing (RPG)").style("font-size", "15px").attr("alignment-baseline","middle").attr('fill','grey')
+		svg.append("text").attr("x", width*0.32).attr('fill','grey').attr("y", -height*0.29).text("Racing / Driving").style("font-size", "15px").attr("alignment-baseline","middle").attr('fill','grey')
+		svg.append("text").attr("x", width*0.32).attr('fill','grey').attr("y", -height*0.245).text("Adventure").style("font-size", "15px").attr("alignment-baseline","middle").attr('fill','grey')
+		svg.append("text").attr("x", width*0.32).attr('fill','grey').attr("y", -height*0.2).text("Simulation").style("font-size", "15px").attr("alignment-baseline","middle").attr('fill','grey')
 
 
 		
@@ -497,7 +498,7 @@ function update(data, num, size) {
 			.innerRadius(0)
 			.outerRadius(sizeScale(size))
 
-		svg.append("text").attr("x", scale("a") ).attr("y", height/3).text("Nintendo DS").style("font-size", "20px").attr("alignment-baseline","auto").style("text-anchor", "middle")
+		svg.append("text").attr("x", scale("a") ).attr("y", height/3).text("Nintendo DS").style("font-size", "20px").attr("alignment-baseline","auto").style("text-anchor", "middle").attr('fill','grey')
 
 		svg
 		.selectAll('mySlices')
@@ -622,7 +623,7 @@ function update(data, num, size) {
 			.innerRadius(0)
 			.outerRadius(sizeScale(size))
 		
-		svg.append("text").attr("x", scale("b") ).attr("y", height/3).text("Sony PSP").style("font-size", "20px").attr("alignment-baseline","center").style("text-anchor", "middle")
+		svg.append("text").attr("x", scale("b") ).attr("y", height/3).text("Sony PSP").style("font-size", "20px").attr("alignment-baseline","center").style("text-anchor", "middle").attr('fill','grey')
 		
 		svg
 		.selectAll('mySlices')
@@ -743,7 +744,7 @@ function update(data, num, size) {
 			.innerRadius(0)
 			.outerRadius(sizeScale(size))
 
-		svg.append("text").attr("x", scale("c") ).attr("y", height/3).text("Xbox 360").style("font-size", "20px").attr("alignment-baseline","center").style("text-anchor", "middle")
+		svg.append("text").attr("x", scale("c") ).attr("y", height/3).text("Xbox 360").style("font-size", "20px").attr("alignment-baseline","center").style("text-anchor", "middle").attr('fill','grey')
 
 		svg
 		.selectAll('mySlices')
@@ -864,7 +865,7 @@ function update(data, num, size) {
 			.innerRadius(0)
 			.outerRadius(sizeScale(size))
 
-		svg.append("text").attr("x", scale("d") ).attr("y", height/3).text("PlayStation 3").style("font-size", "20px").attr("alignment-baseline","center").style("text-anchor", "middle")
+		svg.append("text").attr("x", scale("d") ).attr("y", height/3).text("PlayStation 3").style("font-size", "20px").attr("alignment-baseline","center").style("text-anchor", "middle").attr('fill','grey')
 		
 		svg
 		.selectAll('mySlices')
@@ -985,7 +986,7 @@ function update(data, num, size) {
 			.innerRadius(0)
 			.outerRadius(sizeScale(size))
 
-		svg.append("text").attr("x", scale("e") ).attr("y", height/3).text("Nintendo Wii").style("font-size", "20px").attr("alignment-baseline","center").style("text-anchor", "middle")
+		svg.append("text").attr("x", scale("e") ).attr("y", height/3).text("Nintendo Wii").style("font-size", "20px").attr("alignment-baseline","center").style("text-anchor", "middle").attr('fill','grey')
 
 		svg
 		.selectAll('mySlices')
