@@ -25,7 +25,12 @@
 #### What type of dataset is it? What is its scale and cardinality?
 INFORMATION PLACED HERE
 
-URL :
+DataPreProccessed : Yes
+Orginal : https://corgis-edu.github.io/corgis/datasets/csv/video_games/video_games.csv  
+URL : https://github.com/asu-cse494-s2022/Project-Sebastian-Liang-Jonathan-Chance/blob/d7c32af0e951ab44d23c6194139bceb49b9a55a7/data/video_games.csv
+
+### What Was Changed : 
+      To get certain data to be presented it caused a bit of errors when calling the 
 
 #
 ## Goals And Tasks 
