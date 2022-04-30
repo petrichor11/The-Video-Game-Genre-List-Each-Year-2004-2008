@@ -24,19 +24,21 @@
 ### Describe your data in terms of domain-specific and abstract language.
      Our data will show the values
 #### What type of dataset is it? What is its scale and cardinality?
-
+      this is a video game data set where we check for the console that the games are in to the genres, to the reviews, sales and even playtimes. We looked 
+      in the years of 2004 till 2008
 
 DataPreProccessed : Yes
 Orginal : https://corgis-edu.github.io/corgis/datasets/csv/video_games/video_games.csv  
 URL : https://github.com/asu-cse494-s2022/Project-Sebastian-Liang-Jonathan-Chance/blob/d7c32af0e951ab44d23c6194139bceb49b9a55a7/data/video_games.csv
 
 ### What Was Changed : 
-      To get certain data to be presented it caused a bit of errors when calling the 
+      To get certain data to be presented it caused a bit of errors when calling soe of the section in the csv files where some of the titles headers had 
+      multiple dots which caused for error. 
 
 #
 ## Goals And Tasks 
-#### Describe the intended tasks of your project in domain-specific and abstract language.
-INFORMATION PLACED HERE
+      Our main goal was to display the information by a given data set. With the index.html it displays the html data 
+
 
 #
 ## Idioms 
@@ -58,7 +60,7 @@ Include screenshots detailing  the idioms in this section, to help the reader un
 #
 ## Reflections 
 When looking from our project propsal to how our final product came to be there were alot of trial error that was brought up where the team was able to see 
-the capabilities to limitations that the 
+the capabilities to limitations that the were faced. Realistically the propsal was not to far fetched as we tried to disect all the information that made sense for each graph to work and ofcourse with the meeting with the proffessor helped shaped our project to where it is now. Making sure that our teammates had a similar layout structure for the graphs made it very easy for integration portion. Overall our team worked very efficiently in making sure each delieverable was set. 
 #
 ## Team WorkLoad
 
