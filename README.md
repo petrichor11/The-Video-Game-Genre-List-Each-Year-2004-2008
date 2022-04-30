@@ -4,8 +4,8 @@
 #
 ## Overview
 *Update new image when code finished* 
-![finalResult](images/imageGraph.png)
-
+![finalResult](images/First.png)
+![finalResult2](images/Second.png)
 ### Summary : 
 
       The purpose of this project is to look at video game analytics based on each genre. 
@@ -22,8 +22,9 @@
 #
 ## Data Description
 ### Describe your data in terms of domain-specific and abstract language.
+     Our data will show the values
 #### What type of dataset is it? What is its scale and cardinality?
-INFORMATION PLACED HERE
+
 
 DataPreProccessed : Yes
 Orginal : https://corgis-edu.github.io/corgis/datasets/csv/video_games/video_games.csv  
