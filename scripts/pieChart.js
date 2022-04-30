@@ -287,13 +287,13 @@ function drawPieChart()
 
 
 
-		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.47).attr("r", 6).style("fill", "#1b9e77")
-		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.425).attr("r", 6).style("fill", "#d95f02")
-		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.38).attr("r", 6).style("fill", "#7570b3")
-		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.335).attr("r", 6).style("fill", "#e7298a")
-		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.29).attr("r", 6).style("fill", "#66a61e")
-		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.245).attr("r", 6).style("fill", "#e6ab02")
-		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.2).attr("r", 6).style("fill", "#a6761d")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.47).attr("r", 6).style("fill", "#FF2400")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.425).attr("r", 6).style("fill", "#DD0000")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.38).attr("r", 6).style("fill", "#A45A52")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.335).attr("r", 6).style("fill", "#5E1914")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.29).attr("r", 6).style("fill", "#420D09")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.245).attr("r", 6).style("fill", "#B43757")
+		svg.append("circle").attr("cx",width*0.3).attr("cy",-height*0.2).attr("r", 6).style("fill", "#800000")
 
 		svg.append("text").attr("x", width*0.32).attr("y", -height*0.47).text("Action").style("font-size", "15px").attr("alignment-baseline","middle")
 		svg.append("text").attr("x", width*0.32).attr("y", -height*0.425).text("Sports").style("font-size", "15px").attr("alignment-baseline","middle")
@@ -327,7 +327,8 @@ function drawPieChart()
 		// set the color scale
 		color = d3.scaleOrdinal()
 			.domain(["a", "b", "c", "d", "e", "f", "g"])
-			.range(d3.schemeDark2);
+			.range(["#FF2400", "#DD0000", "#A45A52", "#5E1914", "#DFF2800", "#B43757", "#800000"])
+			//.range(d3.schemeDark2);
 		/*
 		console.log("a color: " ,color("a"));
 		console.log("b color: " ,color("b"));
@@ -609,6 +610,7 @@ function update(data, num, size) {
 				}
 				console.log(`Click on ${message}`);
 				drawBarChart(year,message,15);
+				CreateLine(year,message);
 				//drawLineChart(d.properties.name);
 			})
 
