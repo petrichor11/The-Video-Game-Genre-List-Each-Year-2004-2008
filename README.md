@@ -3,9 +3,7 @@
 ##### Chance Engstrom, Jonathan Lewis, Liang Wang, Sebastian Chengattu
 #
 ## Overview
-*Update new image when code finished* 
-![finalResult](images/First.png)
-![finalResult2](images/Second.png)
+![finalResult](images/thumbnail.png)
 ### Summary : 
 
       The purpose of this project is to look at video game analytics based on each genre. 
@@ -32,12 +30,12 @@ Orginal : https://corgis-edu.github.io/corgis/datasets/csv/video_games/video_gam
 URL : https://github.com/asu-cse494-s2022/Project-Sebastian-Liang-Jonathan-Chance/blob/d7c32af0e951ab44d23c6194139bceb49b9a55a7/data/video_games.csv
 
 ### What Was Changed : 
-      To get certain data to be presented it caused a bit of errors when calling soe of the section in the csv files where some of the titles headers had 
-      multiple dots which caused for error. 
+      To get certain data to be presented it caused a bit of errors when calling some of the section in the csv files where some of the titles headers had 
+      multiple dots which caused for error. We simply renames these columns.
 
 #
 ## Goals And Tasks 
-      Our main goal was to display the information by a given data set. With the index.html it displays the html data 
+      Our main goal was to display the information and let the user explore the dataset. They can see for themselves the differences between genres and years.
 
 
 #
