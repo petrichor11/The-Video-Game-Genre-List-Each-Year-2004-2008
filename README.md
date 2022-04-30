@@ -58,20 +58,20 @@ the capabilities to limitations that the
 #
 ## Team WorkLoad
 
-Project Proposal  presentation -  March 15th 2022 
-Wrangling data - Mar 20, 2022 -  Chance 
-Create bubble chart - March 20th - Jonathan 
-Create year widget - March 20th -  Jonathan 
-Create line chart - Mar 22, 2022 - Liang 
-Create bar chart - Mar 24, 2022 - Sebastian 
-Create pie chart - Mar 26, 2022 - Chance
-Tooltip Feature - Mar 30, 2022 - Liang  
-Link bubble chart to pie chart - Mar 30, 2022 - Jonathan
-Link bubble chart to line chart - April 1, 2022 -  Chance 
-Link pie chart to bar chart - Apr 4, 2022 - Sebastian 
-Work in progress on github April 11th 2022 
-Project Write up and final codebase April 24-29th 2022 - Sebastian 
-Teammate evaluation April 29 2022 
+      Project Proposalpresentation -  March 15th 2022 
+      Wrangling data - Mar 20, 2022 -  Chance 
+      Create bubble chart - March 20th - Jonathan 
+      Create year widget - March 20th -  Jonathan 
+      Create line chart - Mar 22, 2022 - Liang 
+      Create bar chart - Mar 24, 2022 - Sebastian 
+      Create pie chart - Mar 26, 2022 - Chance
+      Tooltip Feature - Mar 30, 2022 - Liang  
+      Link bubble chart to pie chart - Mar 30, 2022 - Jonathan
+      Link bubble chart to line chart - April 1, 2022 -  Chance 
+      Link pie chart to bar chart - Apr 4, 2022 - Sebastian 
+      Work in progress on github April 11th 2022 
+      Project Write up and final codebase April 24-29th 2022 - Sebastian 
+      Teammate evaluation April 29 2022 
 
 
 
