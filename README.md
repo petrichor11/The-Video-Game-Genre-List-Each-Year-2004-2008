@@ -40,12 +40,39 @@ INFORMATION PLACED HERE
 
 #
 ## Idioms 
+We have engineered 4 Graphs to display our game list we extract information from the CSV files that was given from the corgis website having the Pie chart 
+be our main unquie chart where the sizing of the graph can help visualize what system had more games to each console. In order for the pie chart to be 
+accessed the user will first select what year they want to display. By clicking the section of the Pie Chart we are able to link and display the other two 
+graphs which will be the line chart and the bar chart. The line chart allows the user to see the sales of that given system and genre selection. With the 
+bar chart will show each game within that console selected and its reviewing score the interaction will show that a number of the score will be 
+presented.By clicking on each section of the bar chart the parallel coordinates chart will display. This chart is where all the playtimes of that specific 
+game will be presented.   
+The algorithms used to create our 
 
+What algorithms are necessary to support your idioms?
+Include screenshots detailing  the idioms in this section, to help the reader understand what you have done.
 #
 ## Reflections 
-
+When looking from our project propsal to how our final product came to be there were alot of trial error that was brought up where the team was able to see 
+the capabilities to limitations that the 
 #
 ## Team WorkLoad
+
+Project Proposal  presentation -  March 15th 2022 
+Wrangling data - Mar 20, 2022 -  Chance 
+Create bubble chart - March 20th - Jonathan 
+Create year widget - March 20th -  Jonathan 
+Create line chart - Mar 22, 2022 - Liang 
+Create bar chart - Mar 24, 2022 - Sebastian 
+Create pie chart - Mar 26, 2022 - Chance
+Tooltip Feature - Mar 30, 2022 - Liang  
+Link bubble chart to pie chart - Mar 30, 2022 - Jonathan
+Link bubble chart to line chart - April 1, 2022 -  Chance 
+Link pie chart to bar chart - Apr 4, 2022 - Sebastian 
+Work in progress on github April 11th 2022 
+Project Write up and final codebase April 24-29th 2022 - Sebastian 
+Teammate evaluation April 29 2022 
+
 
 
 
