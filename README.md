@@ -20,10 +20,11 @@
 #
 ## Data Description
 ### Describe your data in terms of domain-specific and abstract language.
-     Our data will show the values
+     Our data will show the properties of various video games, this properties are data such as ratings, sales, playtimes, ect.
 #### What type of dataset is it? What is its scale and cardinality?
-      this is a video game data set where we check for the console that the games are in to the genres, to the reviews, sales and even playtimes. We looked 
-      in the years of 2004 till 2008
+      This is a video game data set spanning from 2004 to 2008, which includes various games from various consoles. 
+      These consoles include: Nintendo DS, Sony PSP, Xbox 360, PlayStation 3, Nintendo Wii.
+      Not all of these console appear in the dataset each year however.
 
 DataPreProccessed : Yes
 Orginal : https://corgis-edu.github.io/corgis/datasets/csv/video_games/video_games.csv  
@@ -35,7 +36,8 @@ URL : https://github.com/asu-cse494-s2022/Project-Sebastian-Liang-Jonathan-Chanc
 
 #
 ## Goals And Tasks 
-      Our main goal was to display the information and let the user explore the dataset. They can see for themselves the differences between genres and years.
+      Our main goal was to display the information and let the user explore the dataset. 
+      They can see for themselves the contrast between different genres, different years and different top games.
 
 
 #
